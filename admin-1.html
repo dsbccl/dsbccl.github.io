@@ -1,532 +1,234 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>DSBCCL — Admin</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --paper:#EFEDE6; --paper-raised:#F8F7F3; --ink:#16233A; --ink-soft:#3E4C63;
-    --line:#C9C3B4; --blue:#2F6F9E; --signal:#D9A441; --success:#3B7A57; --danger:#B4472F;
-  }
-  *{box-sizing:border-box;}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;}
-  h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;}
-  .mono{font-family:'IBM Plex Mono',monospace;}
-  button{font-family:inherit;cursor:pointer;}
-  input,select,textarea{font-family:inherit;font-size:0.95rem;padding:10px 12px;border:1.5px solid var(--line);background:#fff;border-radius:2px;color:var(--ink);width:100%;}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);}
-  .btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:2px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:600;font-size:0.88rem;}
-  .btn.outline{background:transparent;color:var(--ink);}
-  .btn.danger{border-color:var(--danger);background:var(--danger);color:#fff;}
-  .btn.small{padding:6px 12px;font-size:0.8rem;}
-  .wrap{max-width:920px;margin:0 auto;padding:24px;}
-  .gate{max-width:420px;margin:80px auto;text-align:center;padding:36px;background:var(--paper-raised);border:1px solid var(--line);}
-  .gate img{width:56px;border-radius:50%;margin-bottom:12px;}
-  .topbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:24px;}
-  .topbar .who{font-size:0.85rem;color:var(--ink-soft);display:flex;align-items:center;gap:8px;}
-  .topbar img{width:26px;height:26px;border-radius:50%;}
-  .tabs{display:flex;gap:6px;margin-bottom:28px;flex-wrap:wrap;}
-  .tab{padding:9px 16px;border:1.5px solid var(--line);background:var(--paper-raised);font-size:0.88rem;font-weight:600;color:var(--ink-soft);}
-  .tab.active{border-color:var(--ink);color:var(--ink);background:#fff;}
-  .panel{display:none;}
-  .panel.active{display:block;}
-  .card{background:var(--paper-raised);border:1px solid var(--line);padding:18px;margin-bottom:14px;}
-  .card h3{font-size:1rem;margin-bottom:12px;}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-  @media(max-width:600px){.grid2{grid-template-columns:1fr;}}
-  .field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;}
-  .field label{font-size:0.8rem;font-weight:600;color:var(--ink-soft);}
-  .row-actions{display:flex;gap:8px;margin-top:10px;}
-  .item-list{display:grid;gap:10px;margin-bottom:18px;}
-  .item{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px;background:#fff;border:1px solid var(--line);}
-  .item .meta{font-size:0.8rem;color:var(--ink-soft);}
-  .pill{font-family:'IBM Plex Mono';font-size:0.72rem;padding:4px 10px;border-radius:20px;border:1px solid currentColor;}
-  .pill.received{color:var(--ink-soft);} .pill.reviewing{color:var(--blue);} .pill.in-progress{color:var(--signal);}
-  .pill.completed{color:var(--success);} .pill.cancelled{color:var(--danger);}
-  .order-item textarea, .order-item p{margin:6px 0;}
-  .empty{color:var(--ink-soft);padding:20px 0;text-align:center;}
-  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:12px 20px;font-size:0.88rem;opacity:0;transition:.25s;pointer-events:none;z-index:100;}
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-  .phone-row{display:flex;gap:8px;margin-bottom:14px;}
-  .phone-row input#authCountryCode{width:64px;flex:none;text-align:center;}
-  .gate .btn{width:100%;justify-content:center;margin-top:4px;}
-  .gate .btn.outline{margin-top:10px;}
-  #otpPhoneEcho{color:var(--blue);}
-  .hint{font-size:0.8rem;color:var(--ink-soft);margin-bottom:16px;}
-  .checkbox-row{display:flex;align-items:center;gap:8px;}
-  .checkbox-row input{width:auto;}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1F6B3A"><meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Apna Bazar"><meta property="og:description" content="Apna Bazar admin">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{--bg:#FAFAF9;--ink:#171A18;--mute:#6B726D;--line:#E7E9E6;--green:#16794A;--green-d:#0F5C37;--tint:#EAF5EF;--on:#fff;--red:#C0392B;--card:#fff;--r:14px}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1211;--ink:#ECEFED;--mute:#8F9892;--line:#252A27;--green:#3DB57A;--green-d:#5BCB92;--tint:#16241D;--on:#08130D;--red:#E5675A;--card:#171B19}}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:48px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand{font-weight:650;letter-spacing:-.02em;line-height:1.25}
+a{color:var(--green)}:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:12px 20px}
+.brand{font-size:1.1rem;color:var(--ink);text-decoration:none}
+.brand::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);margin-right:8px}
+.pin{background:var(--tint);color:var(--green);border-radius:99px;padding:4px 12px;font-size:.8rem;font-weight:600}
+main{max-width:760px;margin:0 auto;padding:28px 20px}
+main h1{font-size:1.6rem;margin-bottom:14px}
+#login h1{font-size:clamp(1.8rem,6vw,2.6rem);padding-top:24px;margin-bottom:18px}
+h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);font-weight:600;margin:32px 0 12px}
+h3{font-size:1rem;margin-bottom:4px}
+.row h1{margin-bottom:0}#app>.row{margin-bottom:20px;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 12px;overflow-wrap:anywhere;transition:border-color .15s}
+.card:hover{border-color:color-mix(in srgb,var(--green) 35%,var(--line))}
+.card p{margin-top:8px}.card .row+p,.card .row+.s{margin-top:4px}
+.card .row>span:not(.s){white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+#sum{background:var(--tint);border-color:transparent;line-height:1.9}#sum strong{font-size:1.15rem;margin-left:6px}
+label{display:block;margin:14px 0 5px;font-weight:500;font-size:.85rem;color:var(--mute)}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--green);outline-offset:-1px;border-color:transparent}
+input[type=checkbox]{width:auto;margin-top:5px;accent-color:var(--green)}
+button{font:inherit;font-weight:550;cursor:pointer;display:inline-block;background:var(--green);color:var(--on);border:1px solid transparent;border-radius:10px;padding:9px 16px;text-align:center;margin:10px 8px 0 0;transition:background .15s,transform .05s}
+button:hover{background:var(--green-d)}button:active{transform:scale(.98)}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}button.ghost:hover{background:var(--tint)}
+button.red{background:transparent;color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent)}button.red:hover{background:color-mix(in srgb,var(--red) 10%,transparent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row>button{margin-top:0}
+.s{font-size:.85rem;color:var(--mute)}.mrp{margin:0 14px}.mrp s{text-decoration-thickness:1px}.err{color:var(--red);font-size:.88rem;margin-top:8px}
+strong,.price{font-variant-numeric:tabular-nums}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:12px;margin-bottom:18px;background:var(--tint)}
+.tabs button{flex:1;margin:0;background:transparent;color:var(--mute);padding:8px 10px;border-radius:9px}
+.tabs button:hover{color:var(--ink);background:transparent}
+.tabs button.on,.tabs button.on:hover{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20;max-width:90vw}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-</head>
-<body>
-<!--<div id="gateArea">
-<div class="gate" id="gatePhoneStep">
-    <h1 style="font-size:1.3rem;margin-bottom:10px;">DSBCCL Admin</h1>
-    <p class="hint">Sign in with the phone number that manages this site.</p>
-    <div class="phone-row">
-      <input id="authCountryCode" value="+91">
-      <input id="authPhone" type="tel" inputmode="numeric" placeholder="10-digit mobile number">
-    </div>
-    <button class="btn" id="sendOtpBtn">Send code</button>
-  </div>
-  <div class="gate" id="gateOtpStep" style="display:none;">
-    <h1 style="font-size:1.3rem;margin-bottom:10px;">Enter the code</h1>
-    <p class="hint">Sent to <span id="otpPhoneEcho" class="mono"></span></p>
-    <input id="authOtp" type="tel" inputmode="numeric" placeholder="6-digit code" style="margin-bottom:12px;">
-    <button class="btn" id="verifyOtpBtn">Verify &amp; sign in</button>
-    <button class="btn outline" id="changeNumberBtn">Use a different number</button>
-  </div>
-</div>
-<div id="recaptcha-container"></div>
--->
-<div class="wrap" id="adminArea" style="display:none;">
-  <div class="topbar">
-    <h1 style="font-size:1.2rem;">DSBCCL Admin</h1>
-    <div class="who">
-      <span id="whoEmail" class="mono"></span>
-      <button class="btn outline small" id="signOutBtn">Sign out</button>
-    </div>
-  </div>
-
-  <div class="tabs">
-    <button class="tab active" data-panel="siteTab">Site</button>
-    <button class="tab" data-panel="sectionsTab">Sections</button>
-    <button class="tab" data-panel="plansTab">Plans</button>
-    <button class="tab" data-panel="ordersTab">Orders</button>
-    <button class="tab" data-panel="adminsTab">Admins</button>
-  </div>
-
-  <!-- SITE -->
-  <div class="panel active" id="siteTab">
-    <div class="card">
-      <h3>Hero &amp; footer</h3>
-      <p class="hint">This runs the top of the homepage. Changes go live immediately.</p>
-      <div class="field"><label>Hero headline</label><textarea id="siteHeroTitle" rows="2"></textarea></div>
-      <div class="field"><label>Hero subtitle</label><textarea id="siteHeroSubtitle" rows="2"></textarea></div>
-      <div class="field"><label>Footer line</label><input id="siteFooter"></div>
-      <button class="btn" id="saveSiteBtn">Save site content</button>
-    </div>
-    <div class="card">
-      <h3>First time here?</h3>
-      <p class="hint">If Sections and Plans are empty, this fills them with sensible starting content (About Us, founders, and your three plans) that you can then edit freely.</p>
-      <button class="btn outline" id="seedBtn">Seed starter content</button>
-    </div>
-  </div>
-
-  <!-- SECTIONS -->
-  <div class="panel" id="sectionsTab">
-    <p class="hint">These render as numbered blocks in the About Us area, in the order shown.</p>
-    <div class="item-list" id="sectionsList"></div>
-    <div class="card">
-      <h3>Add a section</h3>
-      <div class="field"><label>Title</label><input id="newSecTitle" placeholder="e.g. About us"></div>
-      <div class="field"><label>Body</label><textarea id="newSecBody" rows="3" placeholder="What should visitors read here?"></textarea></div>
-      <div class="field"><label>Order (lower shows first)</label><input id="newSecOrder" type="number" value="1"></div>
-      <button class="btn" id="addSecBtn">Add section</button>
-    </div>
-  </div>
-
-  <!-- PLANS -->
-  <div class="panel" id="plansTab">
-    <p class="hint">Editable pricing cards shown on the homepage.</p>
-    <div class="item-list" id="plansList"></div>
-    <div class="card">
-      <h3>Add a plan</h3>
-      <div class="grid2">
-        <div class="field"><label>Name</label><input id="newPlanName" placeholder="e.g. Monthly"></div>
-        <div class="field"><label>Price (₹)</label><input id="newPlanPrice" type="number" placeholder="299"></div>
-        <div class="field"><label>Billed per</label><input id="newPlanPeriod" placeholder="month / year / lifetime"></div>
-        <div class="field"><label>Order</label><input id="newPlanOrder" type="number" value="1"></div>
-      </div>
-      <div class="field"><label>Tagline</label><input id="newPlanTagline" placeholder="One line describing who it's for"></div>
-      <div class="field"><label>Features (one per line)</label><textarea id="newPlanFeatures" rows="4" placeholder="Unlimited support requests&#10;1 website or app&#10;Hosting included"></textarea></div>
-      <div class="checkbox-row" style="margin-bottom:12px;"><input type="checkbox" id="newPlanHighlight"><label for="newPlanHighlight">Highlight this plan</label></div>
-      <button class="btn" id="addPlanBtn">Add plan</button>
-    </div>
-  </div>
-
-  <!-- ORDERS -->
-  <div class="panel" id="ordersTab">
-    <p class="hint">All incoming requests, newest first. Changing status updates the customer's tracker instantly.</p>
-    <div class="item-list" id="ordersList"></div>
-  </div>
-
-  <!-- ADMINS -->
-  <div class="panel" id="adminsTab">
-    <p class="hint">Phone numbers that can sign in here and edit the site. Use the full international format, e.g. +919876543210.</p>
-    <div class="item-list" id="adminsList"></div>
-    <div class="card">
-      <h3>Add an admin</h3>
-      <div class="field"><label>Phone number</label><input id="newAdminEmail" placeholder="+919876543210"></div>
-      <button class="btn" id="addAdminBtn">Add admin</button>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
+<title>Apna Bazar – Admin</title></head><body>
+<header class="top"><a class="brand" href="index.html">Apna Bazar</a><span class="pin">Admin</span></header>
+<main>
+<div id="login"></div><div id="reg" hidden></div><div id="app" hidden></div></main><div id="toast" role="status"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script>
-const firebaseConfig = {
-  apiKey:            "AIzaSyBDwj4-3S3onrvxaQ_7U5RKpUpwmuGw2cQ",
-  authDomain:        "dsbccl.firebaseapp.com",
-  databaseURL:       "https://dsbccl-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId:         "dsbccl",
-  storageBucket:     "dsbccl.firebasestorage.app",
-  messagingSenderId: "205930025727",
-  appId:             "1:205930025727:web:d2dddbe1018cdb9857f2ca",
-  measurementId:     "G-XZZL8EH410"
-};
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
-let currentUser = null;
-let isAdmin = false;
+<script src="firebase-config.js"></script><script>
+// Shared by shop.html and delivery.html. Needs firebase-config.js loaded first.
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = { get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const TS = () => firebase.firestore.FieldValue.serverTimestamp();
+const rupees = n => "\u20B9\u00A0" + Number(n || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });   // symbol, then a gap, then the amount
+function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 2600); }
 
-function toast(msg){
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'), 2600);
-}
-function escapeHtml(str){
-  return String(str).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-document.getElementById('signOutBtn').onclick = ()=> auth.signOut();
-
-/* ---------- Phone / OTP sign-in ---------- */
-/* let recaptchaVerifier = null;
-let confirmationResult = null;
-
-function setupRecaptcha(){
-  if(recaptchaVerifier) return recaptchaVerifier;
-  recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', { size: 'invisible' }, auth);
-  return recaptchaVerifier;
-}
-
-document.getElementById('sendOtpBtn').onclick = ()=>{
-  const code = document.getElementById('authCountryCode').value.trim();
-  const digits = document.getElementById('authPhone').value.replace(/\D/g,'');
-  if(digits.length < 8){ toast('Enter a valid phone number'); return; }
-  const phoneNumber = code + digits;
-  const btn = document.getElementById('sendOtpBtn');
-  btn.disabled = true; btn.textContent = 'Sending…';
-  const verifier = setupRecaptcha();
-  auth.signInWithPhoneNumber(phoneNumber, verifier)
-    .then(result=>{
-      confirmationResult = result;
-      document.getElementById('otpPhoneEcho').textContent = phoneNumber;
-      document.getElementById('gatePhoneStep').style.display = 'none';
-      document.getElementById('gateOtpStep').style.display = 'block';
-    })
-    .catch(e=>{
-      toast('Could not send code: ' + e.message);
-      if(recaptchaVerifier){ recaptchaVerifier.clear(); recaptchaVerifier = null; }
-    })
-    .finally(()=>{ btn.disabled = false; btn.textContent = 'Send code'; });
-};
-
-document.getElementById('verifyOtpBtn').onclick = ()=>{
-  const otp = document.getElementById('authOtp').value.trim();
-  if(otp.length < 4){ toast('Enter the code you received'); return; }
-  const btn = document.getElementById('verifyOtpBtn');
-  btn.disabled = true; btn.textContent = 'Verifying…';
-  confirmationResult.confirm(otp)
-    .then(()=> toast('Signed in'))
-    .catch(e=> toast('Incorrect or expired code: ' + e.message))
-    .finally(()=>{ btn.disabled = false; btn.textContent = 'Verify & sign in'; });
-};
-
-document.getElementById('changeNumberBtn').onclick = ()=>{
-  document.getElementById('gatePhoneStep').style.display = 'block';
-  document.getElementById('gateOtpStep').style.display = 'none';
-  if(recaptchaVerifier){ recaptchaVerifier.clear(); recaptchaVerifier = null; }
-};
-
-/* ---------- Bootstrap / gate admin access ---------- 
-const ADMIN_DOC = db.collection('config').doc('admins');
-
-auth.onAuthStateChanged(async user=>{
-  currentUser = user;
-  if(!user){
-    isAdmin = false;
-    document.getElementById('gateArea').style.display = 'block';
-    document.getElementById('gatePhoneStep').style.display = 'block';
-    document.getElementById('gateOtpStep').style.display = 'none';
-    document.getElementById('adminArea').style.display = 'none';
-    return;
-  }
-  try{
-    const snap = await ADMIN_DOC.get();
-    if(!snap.exists){
-      // No admins configured yet: bootstrap this signed-in number as the first admin.
-      await ADMIN_DOC.set({ phones: [user.phoneNumber] });
-      isAdmin = true;
-    } else {
-      const phones = snap.data().phones || [];
-      isAdmin = phones.includes(user.phoneNumber);
-    }
-  }catch(e){
-    console.error(e);
-    toast('Could not verify admin access: ' + e.message);
-    isAdmin = false;
-  }
-
-  if(isAdmin){
-    document.getElementById('gateArea').style.display = 'none';
-    document.getElementById('adminArea').style.display = 'block';
-    document.getElementById('whoEmail').textContent = user.phoneNumber;
-    initAdminData();
-  } else {
-    document.getElementById('gateArea').innerHTML = `
-      <div class="gate">
-        <h1 style="font-size:1.2rem;">Access restricted</h1>
-        <p class="hint">${escapeHtml(user.phoneNumber)} isn't on the admin list. Ask an existing admin to add this number under the Admins tab.</p>
-        <button class="btn outline" id="gateSignOut">Sign out</button>
-      </div>`;
-    document.getElementById('adminArea').style.display = 'none';
-    document.getElementById('gateSignOut').onclick = ()=> auth.signOut();
-  }
- });
- 
-  */
-/* ---------- Tabs ---------- */
-document.querySelectorAll('.tab').forEach(tab=>{
-  tab.onclick = ()=>{
-    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-    tab.classList.add('active');
-    document.getElementById(tab.dataset.panel).classList.add('active');
+// role: "shops" | "deliveryPersons"; extra: fields added on first registration; ready(user, data, ref) runs when allowed in
+function boot(role, title, extra, ready){
+  $("#login").innerHTML = `<h1>${esc(title)}</h1><div class="card"><p>Sign in with your Google account.</p>
+    <label style="display:flex;gap:8px"><input type="checkbox" id="agree"><span class="s">I agree to the Terms and Privacy Policy. My details are used only to run deliveries and orders. Support: support.dsbccl@gmail.com</span></label>
+    <p class="err" id="lerr" role="alert"></p><button id="go">Continue with Google</button></div>`;
+  $("#go").onclick = async () => {
+    const s = store.get("ab_auth_p", { fails: 0, lockUntil: 0, last: 0 }), now = Date.now(), e = $("#lerr"); e.textContent = "";
+    if (!$("#agree").checked) return e.textContent = "Please accept the Terms and Privacy Policy.";
+    if (now < s.lockUntil) return e.textContent = "Too many failed attempts. Try again in " + Math.ceil((s.lockUntil - now) / 60000) + " minute(s).";
+    if (now - s.last < 10000) return e.textContent = "Please wait a few seconds.";
+    s.last = now; store.set("ab_auth_p", s);
+    try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); store.set("ab_auth_p", { fails: 0, lockUntil: 0, last: now }); }
+    catch (x) { if (x.code === "auth/popup-closed-by-user") return; s.fails++; if (s.fails >= 5) { s.lockUntil = now + 900000; s.fails = 0; } store.set("ab_auth_p", s); e.textContent = "Sign-in failed (" + (x.code || x.message) + ")."; }
   };
-});
-
-let dataInitialized = false;
-function initAdminData(){
-  if(dataInitialized) return;
-  dataInitialized = true;
-  loadSiteContent();
-  watchSections();
-  watchPlans();
-  watchOrders();
-  watchAdmins();
-}
-
-/* ---------- Site content ---------- */
-const SITE_DOC = db.collection('site').doc('home');
-function loadSiteContent(){
-  SITE_DOC.get().then(snap=>{
-    const d = snap.exists ? snap.data() : {};
-    document.getElementById('siteHeroTitle').value = d.heroTitle || '';
-    document.getElementById('siteHeroSubtitle').value = d.heroSubtitle || '';
-    document.getElementById('siteFooter').value = d.footerText || '';
+  auth.onAuthStateChanged(async u => {
+    $("#login").hidden = !!u; $("#reg").hidden = true; $("#app").hidden = true;
+    if (!u) { if (typeof stopAll === "function") stopAll(); return; }
+    const ref = db.collection(role).doc(u.uid);
+    try {
+      const d = await ref.get();
+      if (d.exists) return ready(u, d.data(), ref);
+      if (extra === null) { // admin page: no self-registration
+        $("#reg").hidden = false;
+        $("#reg").innerHTML = `<h1>Not an admin</h1><div class="card"><p>This account is not an admin. To make it one, add a document in the Firestore collection <strong>admins</strong> with this ID as the document ID:</p><p><strong>${esc(u.uid)}</strong></p><button class="ghost" id="ro">Sign out</button></div>`;
+        $("#ro").onclick = () => auth.signOut(); return;
+      }
+      $("#reg").hidden = false;
+      $("#reg").innerHTML = `<h1>Register</h1><div class="card"><label for="rn">Name</label><input id="rn" value="${esc(u.displayName)}">
+        <label for="rp">Phone (10 digits)</label><input id="rp" inputmode="numeric" maxlength="10">
+        <label for="ra">Area</label><input id="ra">${role === "shops" ? '<label for="rsn">Shop name (shown to customers)</label><input id="rsn"><label for="rpin">Shop pincode (6 digits)</label><input id="rpin" inputmode="numeric" maxlength="6"><label for="rad">Full shop address</label><input id="rad">' : ""}<p class="err" id="rerr" role="alert"></p><button id="rs">Register</button><button class="ghost" id="ro">Sign out</button></div>`;
+      $("#ro").onclick = () => auth.signOut();
+      $("#rs").onclick = async () => {
+        const name = $("#rn").value.trim(), phone = $("#rp").value.replace(/\D/g, "").slice(-10), area = $("#ra").value.trim(), er = $("#rerr");
+        if (name.length < 2) return er.textContent = "Enter your name.";
+        if (!/^[6-9]\d{9}$/.test(phone)) return er.textContent = "Enter a valid 10-digit mobile number.";
+        if (area.length < 2) return er.textContent = "Enter your area.";
+        const more = {};
+        if (role === "shops") {
+          more.shopName = $("#rsn").value.trim(); more.pincode = $("#rpin").value.trim(); more.address = $("#rad").value.trim();
+          if (more.shopName.length < 2) return er.textContent = "Enter your shop name.";
+          if (!/^\d{6}$/.test(more.pincode)) return er.textContent = "Enter a valid 6-digit pincode.";
+          if (more.address.length < 8) return er.textContent = "Enter the full shop address.";
+        }
+        $("#rs").disabled = true; er.textContent = "";
+        try { await ref.set({ name, phone, area, email: u.email || "", ...more, ...extra, createdAt: TS() }); location.reload(); }
+        catch (x) { $("#rs").disabled = false; $("#rerr").textContent = "Could not register (" + (x.code || x.message) + ")."; }
+      };
+    } catch (x) { $("#login").hidden = false; $("#lerr").textContent = "Could not load your account (" + (x.code || x.message) + ")."; }
   });
 }
-document.getElementById('saveSiteBtn').onclick = ()=>{
-  SITE_DOC.set({
-    heroTitle: document.getElementById('siteHeroTitle').value.trim(),
-    heroSubtitle: document.getElementById('siteHeroSubtitle').value.trim(),
-    footerText: document.getElementById('siteFooter').value.trim()
-  }, {merge:true}).then(()=> toast('Site content saved')).catch(e=> toast('Error: '+e.message));
-};
-
-/* ---------- Seed starter content ---------- */
-document.getElementById('seedBtn').onclick = async ()=>{
-  const secSnap = await db.collection('sections').limit(1).get();
-  const planSnap = await db.collection('plans').limit(1).get();
-  const batch = db.batch();
-  let did = false;
-  if(secSnap.empty){
-    did = true;
-    const seedSections = [
-      {title:'About us', body:'DSBCCL is a small engineering team building websites and apps for businesses that need working software without enterprise prices.', order:1},
-      {title:'Who runs it', body:'Founded by Abhinav Kumar and Purushottam Srivastava, who handle everything from first call to launch.', order:2},
-      {title:'How we work', body:'You tell us what you need, we scope it, build it, and keep you updated through this site\\'s order tracker.', order:3}
-    ];
-    seedSections.forEach(s=> batch.set(db.collection('sections').doc(), s));
-  }
-  if(planSnap.empty){
-    did = true;
-    const seedPlans = [
-      {name:'Monthly', price:299, period:'month', tagline:'Ongoing support, billed simply.', features:['Website or app maintenance','Support requests included','Cancel anytime'], highlight:false, order:1},
-      {name:'Yearly', price:2999, period:'year', tagline:'Two months free versus monthly.', features:['Everything in Monthly','Priority turnaround','Yearly check-in call'], highlight:true, order:2},
-      {name:'Lifetime', price:3999, period:'lifetime', tagline:'One payment, support for good.', features:['Everything in Yearly','No renewals, ever','Best value long-term'], highlight:false, order:3}
-    ];
-    seedPlans.forEach(p=> batch.set(db.collection('plans').doc(), p));
-  }
-  if(!did){ toast('Sections and plans already have content.'); return; }
-  batch.commit().then(()=> toast('Starter content added')).catch(e=> toast('Error: '+e.message));
-};
-
-/* ---------- Sections CRUD ---------- */
-function watchSections(){
-  db.collection('sections').orderBy('order','asc').onSnapshot(snap=>{
-    const el = document.getElementById('sectionsList');
-    if(snap.empty){ el.innerHTML = '<p class="empty">No sections yet.</p>'; return; }
-    el.innerHTML = '';
-    snap.forEach(doc=>{
-      const d = doc.data();
-      el.insertAdjacentHTML('beforeend', `
-        <div class="item">
-          <div style="flex:1;">
-            <div class="field"><label>Title</label><input value="${escapeHtml(d.title||'')}" data-id="${doc.id}" class="secTitle"></div>
-            <div class="field"><label>Body</label><textarea rows="2" data-id="${doc.id}" class="secBody">${escapeHtml(d.body||'')}</textarea></div>
-            <div class="field" style="max-width:120px;"><label>Order</label><input type="number" value="${d.order||0}" data-id="${doc.id}" class="secOrder"></div>
-            <div class="row-actions">
-              <button class="btn small" data-id="${doc.id}" onclick="saveSection('${doc.id}')">Save</button>
-              <button class="btn danger small" onclick="deleteDoc('sections','${doc.id}')">Delete</button>
-            </div>
-          </div>
-        </div>`);
-    });
-  });
-}
-window.saveSection = function(id){
-  const title = document.querySelector(`.secTitle[data-id="${id}"]`).value.trim();
-  const body = document.querySelector(`.secBody[data-id="${id}"]`).value.trim();
-  const order = Number(document.querySelector(`.secOrder[data-id="${id}"]`).value) || 0;
-  db.collection('sections').doc(id).update({title, body, order})
-    .then(()=> toast('Section saved')).catch(e=> toast('Error: '+e.message));
-};
-document.getElementById('addSecBtn').onclick = ()=>{
-  const title = document.getElementById('newSecTitle').value.trim();
-  const body = document.getElementById('newSecBody').value.trim();
-  const order = Number(document.getElementById('newSecOrder').value) || 0;
-  if(!title){ toast('Add a title first'); return; }
-  db.collection('sections').add({title, body, order}).then(()=>{
-    toast('Section added');
-    document.getElementById('newSecTitle').value = '';
-    document.getElementById('newSecBody').value = '';
-  }).catch(e=> toast('Error: '+e.message));
-};
-
-/* ---------- Plans CRUD ---------- */
-function watchPlans(){
-  db.collection('plans').orderBy('order','asc').onSnapshot(snap=>{
-    const el = document.getElementById('plansList');
-    if(snap.empty){ el.innerHTML = '<p class="empty">No plans yet.</p>'; return; }
-    el.innerHTML = '';
-    snap.forEach(doc=>{
-      const d = doc.data();
-      const featuresText = (d.features||[]).join('\n');
-      el.insertAdjacentHTML('beforeend', `
-        <div class="item">
-          <div style="flex:1;">
-            <div class="grid2">
-              <div class="field"><label>Name</label><input value="${escapeHtml(d.name||'')}" data-id="${doc.id}" class="planName"></div>
-              <div class="field"><label>Price (₹)</label><input type="number" value="${d.price||0}" data-id="${doc.id}" class="planPrice"></div>
-              <div class="field"><label>Billed per</label><input value="${escapeHtml(d.period||'')}" data-id="${doc.id}" class="planPeriod"></div>
-              <div class="field"><label>Order</label><input type="number" value="${d.order||0}" data-id="${doc.id}" class="planOrder"></div>
-            </div>
-            <div class="field"><label>Tagline</label><input value="${escapeHtml(d.tagline||'')}" data-id="${doc.id}" class="planTagline"></div>
-            <div class="field"><label>Features (one per line)</label><textarea rows="3" data-id="${doc.id}" class="planFeatures">${escapeHtml(featuresText)}</textarea></div>
-            <div class="checkbox-row" style="margin-bottom:10px;">
-              <input type="checkbox" data-id="${doc.id}" class="planHighlight" ${d.highlight?'checked':''}>
-              <label>Highlight this plan</label>
-            </div>
-            <div class="row-actions">
-              <button class="btn small" onclick="savePlan('${doc.id}')">Save</button>
-              <button class="btn danger small" onclick="deleteDoc('plans','${doc.id}')">Delete</button>
-            </div>
-          </div>
-        </div>`);
-    });
-  });
-}
-window.savePlan = function(id){
-  const name = document.querySelector(`.planName[data-id="${id}"]`).value.trim();
-  const price = Number(document.querySelector(`.planPrice[data-id="${id}"]`).value) || 0;
-  const period = document.querySelector(`.planPeriod[data-id="${id}"]`).value.trim();
-  const order = Number(document.querySelector(`.planOrder[data-id="${id}"]`).value) || 0;
-  const tagline = document.querySelector(`.planTagline[data-id="${id}"]`).value.trim();
-  const features = document.querySelector(`.planFeatures[data-id="${id}"]`).value.split('\n').map(s=>s.trim()).filter(Boolean);
-  const highlight = document.querySelector(`.planHighlight[data-id="${id}"]`).checked;
-  db.collection('plans').doc(id).update({name, price, period, order, tagline, features, highlight})
-    .then(()=> toast('Plan saved')).catch(e=> toast('Error: '+e.message));
-};
-document.getElementById('addPlanBtn').onclick = ()=>{
-  const name = document.getElementById('newPlanName').value.trim();
-  const price = Number(document.getElementById('newPlanPrice').value) || 0;
-  const period = document.getElementById('newPlanPeriod').value.trim();
-  const order = Number(document.getElementById('newPlanOrder').value) || 0;
-  const tagline = document.getElementById('newPlanTagline').value.trim();
-  const features = document.getElementById('newPlanFeatures').value.split('\n').map(s=>s.trim()).filter(Boolean);
-  const highlight = document.getElementById('newPlanHighlight').checked;
-  if(!name){ toast('Add a plan name first'); return; }
-  db.collection('plans').add({name, price, period, order, tagline, features, highlight}).then(()=>{
-    toast('Plan added');
-    ['newPlanName','newPlanPrice','newPlanPeriod','newPlanTagline','newPlanFeatures'].forEach(id=> document.getElementById(id).value = '');
-    document.getElementById('newPlanHighlight').checked = false;
-  }).catch(e=> toast('Error: '+e.message));
-};
-
-/* ---------- Orders ---------- */
-function watchOrders(){
-  db.collection('orders').orderBy('createdAt','desc').onSnapshot(snap=>{
-    const el = document.getElementById('ordersList');
-    if(snap.empty){ el.innerHTML = '<p class="empty">No orders yet.</p>'; return; }
-    el.innerHTML = '';
-    snap.forEach(doc=>{
-      const d = doc.data();
-      const ts = d.createdAt && d.createdAt.toDate ? d.createdAt.toDate().toLocaleString() : '—';
-      el.insertAdjacentHTML('beforeend', `
-        <div class="item order-item">
-          <div style="flex:1;">
-            <p><strong>${escapeHtml(d.name||'Unknown')}</strong> <span class="meta">· ${escapeHtml(d.phone||d.verifiedPhone||'')}</span></p>
-            <p class="meta">${escapeHtml(d.service||'')}${d.plan? ' · plan: '+escapeHtml(d.plan):''} · ${ts}</p>
-            <p>${escapeHtml(d.details||'')}</p>
-            <div class="row-actions" style="align-items:center;">
-              <select data-id="${doc.id}" class="orderStatus" onchange="updateOrderStatus('${doc.id}', this.value)">
-                ${['received','reviewing','in-progress','completed','cancelled'].map(s=>`<option value="${s}" ${d.status===s?'selected':''}>${s.replace('-',' ')}</option>`).join('')}
-              </select>
-              <span class="pill ${d.status||'received'}">${(d.status||'received').replace('-',' ')}</span>
-            </div>
-          </div>
-        </div>`);
-    });
-  }, err=>{
-    document.getElementById('ordersList').innerHTML = '<p class="empty">Could not load orders.</p>';
-    console.error(err);
-  });
-}
-window.updateOrderStatus = function(id, status){
-  db.collection('orders').doc(id).update({status, updatedAt: firebase.firestore.FieldValue.serverTimestamp()})
-    .then(()=> toast('Status updated')).catch(e=> toast('Error: '+e.message));
-};
-
-/* ---------- Admins ---------- */
-function watchAdmins(){
-  ADMIN_DOC.onSnapshot(snap=>{
-    const el = document.getElementById('adminsList');
-    const phones = snap.exists ? (snap.data().phones||[]) : [];
-    if(phones.length===0){ el.innerHTML = '<p class="empty">No admins listed.</p>'; return; }
-    el.innerHTML = phones.map(p=>`
-      <div class="item">
-        <span class="mono">${escapeHtml(p)}</span>
-        <button class="btn danger small" onclick="removeAdmin('${escapeHtml(p)}')" ${phones.length===1?'disabled title="At least one admin is required"':''}>Remove</button>
-      </div>`).join('');
-  });
-}
-document.getElementById('addAdminBtn').onclick = ()=>{
-  const phone = document.getElementById('newAdminEmail').value.trim();
-  if(!phone.startsWith('+') || phone.length < 8){ toast('Use full international format, e.g. +919876543210'); return; }
-  ADMIN_DOC.update({ phones: firebase.firestore.FieldValue.arrayUnion(phone) })
-    .then(()=>{ toast('Admin added'); document.getElementById('newAdminEmail').value=''; })
-    .catch(e=> toast('Error: '+e.message));
-};
-window.removeAdmin = function(phone){
-  ADMIN_DOC.update({ phones: firebase.firestore.FieldValue.arrayRemove(phone) })
-    .then(()=> toast('Admin removed')).catch(e=> toast('Error: '+e.message));
-};
-
-/* ---------- Shared delete ---------- */
-window.deleteDoc = function(collection, id){
-  if(!confirm('Delete this permanently?')) return;
-  db.collection(collection).doc(id).delete()
-    .then(()=> toast('Deleted')).catch(e=> toast('Error: '+e.message));
-};
 </script>
-</body>
-</html>
+<script>
+let people = [], unsub = null, shops = [], unsubS = null;
+const stopAll = () => { if (unsub) unsub(); if (unsubS) unsubS(); unsub = unsubS = null; };
+boot("admins", "Admin", null, () => {
+  $("#app").hidden = false;
+  $("#app").innerHTML = '<div class="row"><h1>Admin</h1><button class="ghost" id="out">Sign out</button></div>'
+    + '<div class="tabs"><button data-tab="orders">Orders</button><button data-tab="shops">Shops</button><button data-tab="delivery">Delivery</button><button data-tab="export">Export</button></div>'
+    + '<section id="p-orders"><div class="card"><label for="oq" style="margin-top:0">Search order</label><input id="oq" placeholder="Order ID (e.g. 4821AB) or 10-digit phone" autocomplete="off" autocapitalize="characters" maxlength="10">'
+    + '<p class="s" style="margin-top:6px">Leave empty to see the latest orders. A big order saved in parts shares the first 6 characters of its ID.</p></div><div id="orders"></div></section>'
+    + '<section id="p-shops" hidden><div id="sview"></div></section>'
+    + '<section id="p-delivery" hidden><div id="view"></div></section>'
+    + '<section id="p-export" hidden><div class="card"><h3>Download all orders</h3><p class="s">One row per order (big orders appear once per part).</p>'
+    + '<label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="csvpii"><span class="s">Include customer name, phone and address in the CSV</span></label>'
+    + '<button id="csv">Download CSV</button></div></section>';
+  const TABS = ["orders", "shops", "delivery", "export"];
+  const showTab = () => { const t = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "orders";
+    TABS.forEach(k => { $("#p-" + k).hidden = k !== t; document.querySelector('[data-tab="' + k + '"]').className = k === t ? "on" : ""; }); };
+  document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { location.hash = b.dataset.tab; });
+  window.onhashchange = showTab; showTab();
+  $("#out").onclick = () => auth.signOut();
+  const LBL = { pending: "Waiting for shop", packed: "Packed", out_for_delivery: "Out for delivery", delivered: "Delivered", cancelled: "Cancelled" };
+  const ago = t => t?.seconds ? new Date(t.seconds * 1000).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "";
+  // Recheck the delivery charge from saved locations (same slabs as the customer app).
+  const feeForKm = d => d <= 2 ? 0 : d <= 3.5 ? 5 : d <= 5 ? 10 : Math.min(70, Math.round(d * 4));
+  function km(a, b){ const r = x => x * Math.PI / 180, h = Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lng - a.lng) / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); }
+  function feeCheck(o){
+    if ((o.part || 1) > 1 || typeof o.customerLoc?.lat !== "number") return "";
+    const d = (o.shopIds || []).map(id => shops.find(x => x.id === id)).filter(x => typeof x?.lat === "number").map(x => km(o.customerLoc, x));
+    if (!d.length) return "";
+    const far = Math.max(...d), fee = feeForKm(far);
+    return (o.deliveryCharge || 0) < fee ? `<p class="err">Low delivery charge: should be ${rupees(fee)} (${far.toFixed(1)} km)</p>` : "";
+  }
+  let lastDocs = null;
+  function drawOrders(docs, note){
+    lastDocs = docs;
+    $("#orders").innerHTML = docs.length ? docs.map(d => { const o = d.data();
+      return `<div class="card"><div class="row"><strong>#${esc(d.id)}</strong><span>${rupees((o.total || 0) + (o.deliveryCharge || 0))}</span></div>
+      <div class="s">${esc(LBL[o.status] || o.status)} · ${esc(ago(o.createdAt))}${o.deliveryPersonName ? " · Delivery: " + esc(o.deliveryPersonName) : ""}</div>
+      <p>${esc((o.items || []).map(i => i.name + " ×" + i.qty).join(", "))}</p>
+      <div class="s">${esc(o.customerName)} · ${esc(o.customerPhone)} · ${esc(o.address)} (${esc(o.pincode)})</div>${typeof o.customerLoc?.lat === "number" && typeof o.customerLoc?.lng === "number" ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${o.customerLoc.lat},${o.customerLoc.lng}" target="_blank" rel="noopener">Open customer location</a>` : ""}${feeCheck(o)}</div>`; }).join("")
+      : `<p class="s">${note || "No orders found."}</p>`;
+  }
+  let qTimer = null, qSeq = 0;
+  async function findOrders(){
+    const raw = $("#oq").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ""), my = ++qSeq, col = db.collection("orders");
+    try {
+      let snap;
+      if (!raw) snap = await col.orderBy("createdAt", "desc").limit(20).get();
+      else if (/^\d{10}$/.test(raw)) snap = await col.where("customerPhone", "==", raw).limit(20).get();
+      else snap = await col.where(firebase.firestore.FieldPath.documentId(), ">=", raw).where(firebase.firestore.FieldPath.documentId(), "<=", raw + "\uf8ff").limit(20).get();
+      if (my === qSeq) drawOrders(snap.docs);
+    } catch (e) { if (my === qSeq) $("#orders").innerHTML = '<p class="err">Could not load orders (' + esc(e.code || e.message) + ').</p>'; }
+  }
+  $("#oq").oninput = () => { clearTimeout(qTimer); qTimer = setTimeout(findOrders, 350); };
+  findOrders();
+
+  // Download every order as a CSV. Customer details are left out unless the box is ticked.
+  // Text cells starting with = + - @ get a leading ' so spreadsheets never run them as formulas.
+  const csvCell = v => {
+    let s = v == null ? "" : String(v);
+    if (typeof v === "string" && /^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  $("#csv").onclick = async () => {
+    const btn = $("#csv"), pii = $("#csvpii").checked;
+    btn.disabled = true; toast("Preparing CSV...");
+    try {
+      const head = ["Order ID", "Status", "Created at", "Items", "Items total", "Delivery charge", "Grand total", "Delivery partner", "Pincode"];
+      if (pii) head.push("Customer name", "Customer phone", "Address");
+      const rows = [head]; let last = null, n = 0;
+      for (;;) {
+        let q = db.collection("orders").orderBy(firebase.firestore.FieldPath.documentId()).limit(500);
+        if (last) q = q.startAfter(last);
+        const snap = await q.get();
+        if (snap.empty) break;
+        snap.docs.forEach(d => {
+          const o = d.data(), t = o.total || 0, c = o.deliveryCharge || 0;
+          const r = [d.id, o.status || "", o.createdAt?.seconds ? new Date(o.createdAt.seconds * 1000).toISOString() : "",
+            (o.items || []).map(i => i.name + " x" + i.qty).join("; "), t, c, t + c, o.deliveryPersonName || "", o.pincode || ""];
+          if (pii) r.push(o.customerName || "", o.customerPhone || "", o.address || "");
+          rows.push(r); n++;
+        });
+        last = snap.docs[snap.docs.length - 1];
+        if (snap.size < 500) break;
+      }
+      const blob = new Blob(["﻿" + rows.map(r => r.map(csvCell).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "apna-bazar-orders-" + new Date().toISOString().slice(0, 10) + ".csv";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      toast(n + " orders downloaded");
+    } catch (e) { toast("Could not download (" + (e.code || e.message) + ")"); }
+    btn.disabled = false;
+  };
+
+  if (unsub) unsub();
+  unsub = db.collection("deliveryPersons").onSnapshot(s => { people = s.docs.map(d => ({ id: d.id, ...d.data() })); draw(); }, e => toast("Could not load (" + e.code + ")"));
+  // Shops: new shops register as "waiting"; shops created before approval existed count as approved.
+  if (unsubS) unsubS();
+  unsubS = db.collection("shops").onSnapshot(s => { shops = s.docs.map(d => ({ id: d.id, ...d.data() })); drawShops(); if (lastDocs) drawOrders(lastDocs); }, e => toast("Could not load shops (" + e.code + ")"));
+  function drawShops(){
+    const list = [...shops].sort((a, b) => ((a.approved !== false) - (b.approved !== false)) || (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+    document.querySelector('[data-tab="shops"]').textContent = "Shops" + (list.some(p => p.approved === false) ? " · " + list.filter(p => p.approved === false).length : "");
+    $("#sview").innerHTML = list.length ? list.map(p => { const ok = p.approved !== false; return `<div class="card"><div class="row"><strong>${esc(p.shopName || p.name)}</strong><span class="s">${ok ? "Approved" : "Waiting"}</span></div>
+      <div class="s">${esc(p.name)} · ${esc(p.phone)} · ${esc(p.pincode)} · ${esc(p.email)}</div><div class="s">${esc(p.address)}</div>
+      ${ok ? `<button class="red" data-sno="${p.id}">Revoke</button>` : `<button data-sok="${p.id}">Approve</button>`}</div>`; }).join("") : '<p class="s">No shops yet.</p>';
+    document.querySelectorAll("[data-sok]").forEach(b => b.onclick = () => setShop(b.dataset.sok, true));
+    document.querySelectorAll("[data-sno]").forEach(b => b.onclick = () => setShop(b.dataset.sno, false));
+  }
+  const setShop = (id, v) => db.collection("shops").doc(id).update({ approved: v }).then(() => toast(v ? "Shop approved" : "Shop revoked")).catch(e => toast("Failed (" + e.code + ")"));
+  function draw(){
+    const list = [...people].sort((a, b) => (a.approved === true) - (b.approved === true) || (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+    document.querySelector('[data-tab="delivery"]').textContent = "Delivery" + (list.some(p => !p.approved) ? " · " + list.filter(p => !p.approved).length : "");
+    $("#view").innerHTML = list.length ? list.map(p => `<div class="card"><div class="row"><strong>${esc(p.name)}</strong><span class="s">${p.approved ? "Approved" : "Waiting"}</span></div>
+      <div class="s">${esc(p.phone)} · ${esc(p.area)} · ${esc(p.email)}</div>
+      ${p.approved ? `<button class="red" data-no="${p.id}">Revoke</button>` : `<button data-ok="${p.id}">Approve</button>`}</div>`).join("") : '<p class="s">No delivery partners yet.</p>';
+    document.querySelectorAll("[data-ok]").forEach(b => b.onclick = () => set(b.dataset.ok, true));
+    document.querySelectorAll("[data-no]").forEach(b => b.onclick = () => set(b.dataset.no, false));
+  }
+  const set = (id, v) => db.collection("deliveryPersons").doc(id).update({ approved: v }).then(() => toast(v ? "Approved" : "Revoked")).catch(e => toast("Failed (" + e.code + ")"));
+});
+</script></body></html>
